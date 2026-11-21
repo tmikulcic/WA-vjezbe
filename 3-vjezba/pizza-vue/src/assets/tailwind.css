@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+body { margin: 0; background: #0f172a; color: #f8fafc; font-family: Arial, sans-serif; }
+button, a { cursor: pointer; }
+button:disabled { cursor: wait; opacity: 0.6; }
+input { width: 100%; margin-top: 0.4rem; border: 1px solid #64748b; border-radius: 0.5rem; padding: 0.7rem; background: #0f172a; color: white; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #fb923c; outline-offset: 4px; }

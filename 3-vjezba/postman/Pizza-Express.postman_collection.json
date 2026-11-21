@@ -1,0 +1,325 @@
+{
+  "info": {
+    "name": "WA - Vježba 3 - Pizza Express",
+    "description": "Jednostavna Vue/Express aplikacija za naručivanje pizza. Backend: http://localhost:3000. Podaci se čuvaju u memoriji do ponovnog pokretanja. Kolekcija sadrži sve endpointove i provjere uspješnih i neispravnih zahtjeva. Pokrenuti Express prije slanja zahtjeva.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET / - Početna poruka",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/",
+        "description": "GET / - Početna poruka"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Pozdrav poslužitelja\", () => pm.expect(pm.response.text()).to.include(\"Pizza Express\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pizze - Sve pizze",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/pizze",
+        "description": "GET /pizze - Sve pizze"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Pet pizza s cijenama\", () => { const pizze = pm.response.json(); pm.expect(pizze).to.have.lengthOf(5); pm.expect(pizze[0]).to.have.keys(\"id\", \"naziv\", \"sastojci\", \"cijene\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pizze/Margherita - Detalji",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/pizze/Margherita",
+        "description": "GET /pizze/Margherita - Detalji"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Margherita\", () => pm.expect(pm.response.json().naziv).to.eql(\"Margherita\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pizze/Al Tonno - Naziv s razmakom",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/pizze/Al%20Tonno",
+        "description": "GET /pizze/Al Tonno - Naziv s razmakom"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 200\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /narudzbe - Nova narudžba",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/narudzbe",
+        "description": "POST /narudzbe - Nova narudžba",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"narucene_pizze\": [\n        {\n            \"naziv\": \"Margherita\",\n            \"velicina\": \"srednja\",\n            \"kolicina\": 2\n        },\n        {\n            \"naziv\": \"Fantasia\",\n            \"velicina\": \"jumbo\",\n            \"kolicina\": 1\n        }\n    ],\n    \"podaci_dostava\": {\n        \"prezime\": \"Perić\",\n        \"adresa\": \"Zagrebačka 15, Pula\",\n        \"telefon\": \"091234567\"\n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Cijena izračunata na poslužitelju\", () => pm.expect(pm.response.json().narudzba.ukupna_cijena).to.eql(40.6));",
+              "pm.test(\"Poruka za Vue aplikaciju\", () => pm.expect(pm.response.json().message).to.eql(\"Narudžba je uspješno poslana.\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET /pizze/Nepostojeca - 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/pizze/Nepostojeca",
+        "description": "GET /pizze/Nepostojeca - 404"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /narudzbe - Prazna košarica",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/narudzbe",
+        "description": "POST /narudzbe - Prazna košarica",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"narucene_pizze\": [],\n    \"podaci_dostava\": {\n        \"prezime\": \"Perić\",\n        \"adresa\": \"Zagrebačka 15, Pula\",\n        \"telefon\": \"091234567\"\n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /narudzbe - Nedostaje dostava",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/narudzbe",
+        "description": "POST /narudzbe - Nedostaje dostava",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"narucene_pizze\": [\n        {\n            \"naziv\": \"Margherita\",\n            \"velicina\": \"srednja\",\n            \"kolicina\": 2\n        },\n        {\n            \"naziv\": \"Fantasia\",\n            \"velicina\": \"jumbo\",\n            \"kolicina\": 1\n        }\n    ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /narudzbe - Nepostojeća pizza",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/narudzbe",
+        "description": "POST /narudzbe - Nepostojeća pizza",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"narucene_pizze\": [\n        {\n            \"naziv\": \"Nepostojeca\",\n            \"velicina\": \"srednja\",\n            \"kolicina\": 2\n        },\n        {\n            \"naziv\": \"Fantasia\",\n            \"velicina\": \"jumbo\",\n            \"kolicina\": 1\n        }\n    ],\n    \"podaci_dostava\": {\n        \"prezime\": \"Perić\",\n        \"adresa\": \"Zagrebačka 15, Pula\",\n        \"telefon\": \"091234567\"\n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /narudzbe - Pogrešna veličina",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/narudzbe",
+        "description": "POST /narudzbe - Pogrešna veličina",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"narucene_pizze\": [\n        {\n            \"naziv\": \"Margherita\",\n            \"velicina\": \"velika\",\n            \"kolicina\": 2\n        },\n        {\n            \"naziv\": \"Fantasia\",\n            \"velicina\": \"jumbo\",\n            \"kolicina\": 1\n        }\n    ],\n    \"podaci_dostava\": {\n        \"prezime\": \"Perić\",\n        \"adresa\": \"Zagrebačka 15, Pula\",\n        \"telefon\": \"091234567\"\n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "POST /narudzbe - Neispravna količina",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/narudzbe",
+        "description": "POST /narudzbe - Neispravna količina",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"narucene_pizze\": [\n        {\n            \"naziv\": \"Margherita\",\n            \"velicina\": \"srednja\",\n            \"kolicina\": 0\n        },\n        {\n            \"naziv\": \"Fantasia\",\n            \"velicina\": \"jumbo\",\n            \"kolicina\": 1\n        }\n    ],\n    \"podaci_dostava\": {\n        \"prezime\": \"Perić\",\n        \"adresa\": \"Zagrebačka 15, Pula\",\n        \"telefon\": \"091234567\"\n    }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

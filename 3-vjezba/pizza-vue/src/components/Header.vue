@@ -1,8 +1,9 @@
 <template>
-    <header class="border-b border-slate-700 bg-slate-900 px-5 py-6">
+    <header class="pizzeria-header px-5 pt-7 pb-8 text-center">
         <div class="mx-auto max-w-6xl">
-            <RouterLink to="/" class="text-3xl font-bold text-orange-400">🍕 Pizza Express</RouterLink>
-            <p class="mt-2 text-slate-300">Odaberi pizzu i naruči dostavu.</p>
+            <p class="eyebrow">Pizzeria · Cucina italiana</p>
+            <RouterLink to="/" class="brand-title block text-tomato">Pizza Express</RouterLink>
+            <p class="handwritten mt-1 text-2xl text-basil">Odaberi pizzu i naruči dostavu.</p>
         </div>
     </header>
 </template>

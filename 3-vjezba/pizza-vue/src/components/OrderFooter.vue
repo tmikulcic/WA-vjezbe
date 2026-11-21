@@ -52,7 +52,7 @@ async function posaljiNarudzbu() {
 </script>
 
 <template>
-    <section class="mt-8 rounded-xl border border-slate-600 bg-slate-800 p-5 sm:p-6">
+    <section class="order-panel mt-10 rounded-lg border border-sand bg-cream p-5 sm:p-8">
         <div v-if="odabranaPizza">
             <div class="flex justify-between gap-4">
                 <h2 class="text-xl font-bold">{{ odabranaPizza.naziv }}</h2>
@@ -61,29 +61,29 @@ async function posaljiNarudzbu() {
             <div class="my-4 flex flex-wrap gap-3">
                 <button v-for="(cijena, velicina) in odabranaPizza.cijene" :key="velicina"
                     @click="odabranaVelicina = velicina" class="rounded-lg border px-3 py-2 capitalize"
-                    :class="odabranaVelicina === velicina ? 'border-orange-400 bg-orange-500 text-slate-950' : 'border-slate-500'">
+                    :class="odabranaVelicina === velicina ? 'border-basil bg-tomato text-white' : 'border-stone'">
                     {{ velicina }} · {{ cijena.toFixed(2) }} €
                 </button>
             </div>
             <div class="flex flex-wrap items-center gap-4">
-                <button aria-label="Smanji količinu" class="rounded bg-slate-700 px-4 py-2" @click="kolicina > 1 ? kolicina-- : kolicina = 1">−</button>
+                <button aria-label="Smanji količinu" class="rounded bg-sand px-4 py-2" @click="kolicina > 1 ? kolicina-- : kolicina = 1">−</button>
                 <span>{{ kolicina }}</span>
-                <button aria-label="Povećaj količinu" class="rounded bg-slate-700 px-4 py-2" @click="kolicina++">+</button>
+                <button aria-label="Povećaj količinu" class="rounded bg-sand px-4 py-2" @click="kolicina++">+</button>
                 <span>Ukupno: {{ ukupna_cijena_stavke.toFixed(2) }} €</span>
-                <button class="rounded-lg bg-orange-500 px-4 py-2 font-bold text-slate-950" @click="dodajUNarudzbu">Dodaj u košaricu</button>
+                <button class="rounded-lg bg-tomato px-4 py-2 font-bold text-white" @click="dodajUNarudzbu">Dodaj u košaricu</button>
             </div>
         </div>
 
         <h2 class="mt-6 mb-3 text-xl font-bold">Košarica</h2>
-        <p v-if="!narucene_pizze.length" class="text-slate-300">Košarica je prazna.</p>
+        <p v-if="!narucene_pizze.length" class="text-muted">Košarica je prazna.</p>
         <ul class="space-y-3">
-            <li v-for="(stavka, index) in narucene_pizze" :key="index" class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-slate-900 p-3">
+            <li v-for="(stavka, index) in narucene_pizze" :key="index" class="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-paper p-3">
                 <span>{{ stavka.naziv }} ({{ stavka.velicina }}) × {{ stavka.kolicina }}</span>
                 <span>{{ (stavka.cijena * stavka.kolicina).toFixed(2) }} €</span>
-                <button class="text-red-300 underline" @click="narucene_pizze.splice(index, 1)">Ukloni</button>
+                <button class="text-tomato underline" @click="narucene_pizze.splice(index, 1)">Ukloni</button>
             </li>
         </ul>
-        <p class="mt-4 font-bold text-orange-300">Ukupna cijena: {{ ukupno.toFixed(2) }} €</p>
+        <p class="mt-4 font-bold text-basil">Ukupna cijena: {{ ukupno.toFixed(2) }} €</p>
 
         <form v-if="narucene_pizze.length" class="mt-6" @submit.prevent="posaljiNarudzbu">
             <h2 class="mb-4 text-xl font-bold">Podaci za dostavu</h2>
@@ -92,8 +92,8 @@ async function posaljiNarudzbu() {
                 <label>Adresa<input v-model="adresa" required pattern=".*\S.*" autocomplete="street-address" /></label>
                 <label>Telefon<input v-model="telefon" required pattern=".*\S.*" type="tel" autocomplete="tel" /></label>
             </div>
-            <button :disabled="slanje" class="mt-5 rounded-lg bg-orange-500 px-6 py-3 font-bold text-slate-950">{{ slanje ? 'Slanje…' : 'Pošalji narudžbu' }}</button>
+            <button :disabled="slanje" class="mt-5 rounded-lg bg-tomato px-6 py-3 font-bold text-white">{{ slanje ? 'Slanje…' : 'Pošalji narudžbu' }}</button>
         </form>
-        <p v-if="poruka" role="status" class="mt-5 rounded-lg border p-4" :class="uspjeh ? 'border-green-500 text-green-300' : 'border-red-400 text-red-300'">{{ poruka }}</p>
+        <p v-if="poruka" role="status" class="mt-5 rounded-lg border p-4" :class="uspjeh ? 'border-basil text-basil' : 'border-tomato text-tomato'">{{ poruka }}</p>
     </section>
 </template>

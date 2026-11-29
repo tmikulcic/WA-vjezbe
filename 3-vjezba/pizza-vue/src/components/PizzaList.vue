@@ -1,4 +1,5 @@
 <script setup>
+import { t, sastojci } from '../composables/jezik.js';
 import { ref, onMounted, onUnmounted } from 'vue';
 import axios from 'axios';
 import OrderFooter from './OrderFooter.vue';
@@ -28,27 +29,27 @@ onUnmounted(() => window.removeEventListener('keydown', zatvoriNaEscape));
 </script>
 
 <template>
-    <div class="menu-heading mb-8 flex flex-wrap items-end justify-between gap-3">
-        <h1 class="menu-title text-4xl font-semibold">Iz naše peći, na vaš stol</h1>
-        <p class="handwritten text-2xl text-basil">Dobar tek!</p>
-    </div>
-    <p v-if="greska" role="alert" class="mb-5 text-tomato">{{ greska }}</p>
-    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    <h1 class="sr-only">{{ t('Jelovnik') }}</h1>
+    <p v-if="greska" role="alert" class="mb-5 text-tomato">{{ t(greska) }}</p>
+    <div class="flex flex-col gap-4">
         <article v-for="pizza in pizze" :key="pizza.id"
-            class="pizza-card rounded-lg border bg-cream p-6"
+            class="pizza-card flex flex-col gap-5 rounded-lg border bg-cream p-6 md:flex-row md:items-center md:gap-8"
             :class="odabrana_pizza?.id === pizza.id ? 'border-basil ring-1 ring-basil' : 'border-sand'">
-            <h2 class="text-2xl font-bold text-tomato">{{ pizza.naziv }}</h2>
-            <p class="mt-3 min-h-12 text-muted">{{ pizza.sastojci.join(', ') }}</p>
-            <div class="my-4 space-y-2">
-                <p v-for="(cijena, velicina) in pizza.cijene" :key="velicina" class="flex justify-between">
-                    <span class="capitalize">{{ velicina }}</span><span>{{ cijena.toFixed(2) }} €</span>
-                </p>
+            <div class="min-w-0 flex-1">
+                <h2 class="text-2xl font-bold text-tomato">{{ pizza.naziv }}</h2>
+                <p class="mt-3 text-muted">{{ sastojci(pizza) }}</p>
             </div>
-            <div class="flex items-center justify-between gap-3">
-                <button class="rounded-lg bg-tomato px-4 py-2 font-bold text-white hover:bg-tomato-dark" @click="odabrana_pizza = pizza">Odaberi</button>
-                <RouterLink :to="'/pizze/' + encodeURIComponent(pizza.naziv)" class="text-basil underline">Detalji</RouterLink>
+            <div class="flex justify-between gap-5 md:shrink-0 md:gap-8">
+                <div v-for="(cijena, velicina) in pizza.cijene" :key="velicina" class="flex flex-col gap-1 text-center">
+                    <span class="capitalize text-muted">{{ t(velicina) }}</span>
+                    <span class="whitespace-nowrap font-semibold">{{ cijena.toFixed(2) }} €</span>
+                </div>
+            </div>
+            <div class="flex shrink-0 items-center gap-5">
+                <RouterLink :to="'/pizze/' + encodeURIComponent(pizza.naziv)" class="handwritten text-[20px] text-basil underline">{{ t('Detalji') }}</RouterLink>
+                <button class="handwritten text-[20px] text-tomato underline" @click="odabrana_pizza = pizza">{{ t('Odaberi') }}</button>
             </div>
         </article>
     </div>
-    <OrderFooter :odabrana-pizza="odabrana_pizza" @close="odabrana_pizza = null" />
+    <OrderFooter :pizze="pizze" :odabrana-pizza="odabrana_pizza" @close="odabrana_pizza = null" />
 </template>

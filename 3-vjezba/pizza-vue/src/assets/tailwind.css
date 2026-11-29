@@ -23,9 +23,9 @@
 :root { color-scheme: light; }
 body {
     margin: 0;
+    min-height: 100vh;
     background-color: var(--color-paper);
-    background-image: radial-gradient(ellipse at top, #fffaf080, transparent 70%),
-        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%237c603e' opacity='.045' filter='url(%23paper)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%237c603e' opacity='.045' filter='url(%23paper)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
     color: #382e23;
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-size: 1.2rem;
@@ -58,4 +58,5 @@ a { text-underline-offset: 4px; }
 .pizzeria-header::after { content: ''; position: absolute; bottom: -5px; left: 0; right: 0; border-bottom: 1px solid var(--color-sand); }
 .pizza-card { box-shadow: 0 4px 15px #60472308; }
 .pizza-card h2 { border-bottom: 1px solid var(--color-sand); padding-bottom: 0.75rem; }
-.order-panel { border-top: 3px solid var(--color-basil); box-shadow: 0 5px 20px #60472308; }
+.order-panel { box-shadow: 0 5px 20px #60472308; }
+.main-content { padding-inline: max(1.25rem, calc((100% - 72rem) / 2 + 1.25rem)); }

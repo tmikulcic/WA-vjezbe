@@ -29,10 +29,7 @@ onUnmounted(() => window.removeEventListener('keydown', zatvoriNaEscape));
 
 <template>
     <div class="menu-heading mb-8 flex flex-wrap items-end justify-between gap-3">
-        <div>
-            <p class="eyebrow">Iz naše peći, na vaš stol</p>
-            <h1 class="menu-title mt-1 text-4xl font-semibold">Naše pizze</h1>
-        </div>
+        <h1 class="menu-title text-4xl font-semibold">Iz naše peći, na vaš stol</h1>
         <p class="handwritten text-2xl text-basil">Dobar tek!</p>
     </div>
     <p v-if="greska" role="alert" class="mb-5 text-tomato">{{ greska }}</p>

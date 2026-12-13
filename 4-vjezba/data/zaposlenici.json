@@ -1,0 +1,7 @@
+[
+  {"id": 1, "ime": "Ana", "prezime": "Marić", "godine_staža": 5, "pozicija": "programer"},
+  {"id": 2, "ime": "Luka", "prezime": "Horvat", "godine_staža": 3, "pozicija": "dizajner"},
+  {"id": 3, "ime": "Iva", "prezime": "Novak", "godine_staža": 12, "pozicija": "voditelj"},
+  {"id": 4, "ime": "Marko", "prezime": "Kovač", "godine_staža": 8, "pozicija": "programer"},
+  {"id": 5, "ime": "Petra", "prezime": "Babić", "godine_staža": 1, "pozicija": "programer"}
+]

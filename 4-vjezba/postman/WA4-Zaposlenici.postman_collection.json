@@ -1,0 +1,392 @@
+{
+  "info": {
+    "name": "WA4 - Zaposlenici",
+    "description": "Samostalni zadatak za Vježbu 4. Prije slanja zahtjeva pokreni npm start u direktoriju 4-vjezba. POST trajno dodaje testnog zaposlenika u lokalnu JSON datoteku.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3004"
+    }
+  ],
+  "item": [
+    {
+      "name": "Svi zaposlenici",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Vraća popis\", () => { const data = pm.response.json(); pm.expect(data).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zaposlenik po ID-u",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici/1"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Dohvaćen je zaposlenik 1\", () => { const data = pm.response.json(); pm.expect(data.id).to.eql(1); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sortiranje uzlazno",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici?sortiraj_po_godinama=uzlazno"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Staž je ispravno sortiran\", () => { const data = pm.response.json(); pm.expect(data.length).to.be.above(1); pm.expect(data.every((z, i) => i === 0 || data[i - 1].godine_staža <= z.godine_staža)).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sortiranje silazno",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici?sortiraj_po_godinama=silazno"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Staž je ispravno sortiran\", () => { const data = pm.response.json(); pm.expect(data.length).to.be.above(1); pm.expect(data.every((z, i) => i === 0 || data[i - 1].godine_staža >= z.godine_staža)).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Filtriranje po poziciji",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici?pozicija=programer"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Svi su programeri\", () => { const data = pm.response.json(); pm.expect(data.length).to.be.above(0); pm.expect(data.every(z => z.pozicija === \"programer\")).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Minimalni staž",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici?godine_sta%C5%BEa_min=5"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Staž je najmanje 5\", () => { const data = pm.response.json(); pm.expect(data.length).to.be.above(0); pm.expect(data.every(z => z.godine_staža >= 5)).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maksimalni staž",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici?godine_sta%C5%BEa_max=5"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Staž je najviše 5\", () => { const data = pm.response.json(); pm.expect(data.length).to.be.above(0); pm.expect(data.every(z => z.godine_staža <= 5)).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Kombinirani filteri i sortiranje",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici?pozicija=programer&godine_sta%C5%BEa_min=5&godine_sta%C5%BEa_max=8&sortiraj_po_godinama=silazno"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Zadovoljava sve kriterije\", () => { const data = pm.response.json(); pm.expect(data.length).to.be.above(0); pm.expect(data.every(z => z.pozicija === \"programer\" && z.godine_staža >= 5 && z.godine_staža <= 8)).to.be.true; });",
+              "pm.test(\"Staž je ispravno sortiran\", () => { const data = pm.response.json(); pm.expect(data.length).to.be.above(1); pm.expect(data.every((z, i) => i === 0 || data[i - 1].godine_staža >= z.godine_staža)).to.be.true; });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prazan rezultat",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici?pozicija=nepostoje%C4%87a"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Vraća prazno polje\", () => { const data = pm.response.json(); pm.expect(data).to.eql([]); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Neispravan ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici/abc"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nepostojeći zaposlenik",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici/999999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Neispravan raspon staža",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici?godine_sta%C5%BEa_min=9&godine_sta%C5%BEa_max=4"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Neispravan smjer sortiranja",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici?sortiraj_po_godinama=pogre%C5%A1no"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dodavanje zaposlenika",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/zaposlenici",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ime\": \"Tea\",\n  \"prezime\": \"Jurić\",\n  \"godine_staža\": 2,\n  \"pozicija\": \"analitičar\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 201\", () => pm.response.to.have.status(201));",
+              "pm.test(\"Poslužitelj dodjeljuje ID i sprema podatke\", () => { const data = pm.response.json(); pm.expect(data.id).to.be.a(\"number\"); pm.expect(data.ime).to.eql(\"Tea\"); pm.expect(data.godine_staža).to.eql(2); pm.collectionVariables.set(\"noviId\", data.id); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dohvat dodanog zaposlenika",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/zaposlenici/{{noviId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Vraća spremljenog zaposlenika\", () => { const data = pm.response.json(); pm.expect(data.ime).to.eql(\"Tea\"); pm.expect(data.pozicija).to.eql(\"analitičar\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nedostaju obvezni podaci",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/zaposlenici",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ime\": \"Tea\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Staž poslan kao tekst",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/zaposlenici",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ime\": \"Tea\",\n  \"prezime\": \"Jurić\",\n  \"godine_staža\": \"2\",\n  \"pozicija\": \"analitičar\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
